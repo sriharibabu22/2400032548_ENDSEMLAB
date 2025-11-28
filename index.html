@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .search-container {
+            margin-bottom: 20px;
+        }
+        input {
+            padding: 8px;
+            margin-right: 10px;
+            width: 200px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .results {
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Search</h1>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search by name or roll number">
+        <button onclick="searchStudents()">Search</button>
+    </div>
+    <div class="results">
+        <h2>Search Results</h2>
+        <table id="resultsTable">
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Name</th>
+                </tr>
+            </thead>
+            <tbody id="resultsBody">
+                <!-- Results will be displayed here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Student data
+        const students = [
+            { rollNumber: "001", name: "Alice Johnson" },
+            { rollNumber: "002", name: "Bob Smith" },
+            { rollNumber: "003", name: "Charlie Brown" },
+            { rollNumber: "004", name: "Diana Prince" },
+            { rollNumber: "005", name: "Edward Norton" },
+            { rollNumber: "006", name: "Fiona Green" },
+            { rollNumber: "007", name: "George Lucas" },
+            { rollNumber: "008", name: "Helen Troy" },
+            { rollNumber: "009", name: "Ian Malcolm" },
+            { rollNumber: "010", name: "Julia Roberts" }
+        ];
+
+        function searchStudents() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const resultsBody = document.getElementById('resultsBody');
+
+            // Clear previous results
+            resultsBody.innerHTML = '';
+
+            if (searchTerm === '') {
+                // If no search term, show all students
+                students.forEach(student => {
+                    addStudentToTable(student);
+                });
+                return;
+            }
+
+            // Filter students based on search term
+            const filteredStudents = students.filter(student =>
+                student.name.toLowerCase().includes(searchTerm) ||
+                student.rollNumber.toLowerCase().includes(searchTerm)
+            );
+
+            // Display filtered results
+            if (filteredStudents.length === 0) {
+                resultsBody.innerHTML = '<tr><td colspan="2">No students found</td></tr>';
+            } else {
+                filteredStudents.forEach(student => {
+                    addStudentToTable(student);
+                });
+            }
+        }
+
+        function addStudentToTable(student) {
+            const resultsBody = document.getElementById('resultsBody');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${student.rollNumber}</td>
+                <td>${student.name}</td>
+            `;
+            resultsBody.appendChild(row);
+        }
+
+        // Load all students on page load
+        window.onload = function() {
+            searchStudents();
+        };
+    </script>
+</body>
+</html>
